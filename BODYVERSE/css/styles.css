@@ -1,0 +1,149 @@
+/* ==========================================================================
+   BODYVERSE - Clean, Friendly & Accessible Health-Wellness Stylesheet
+   Palette: Soft Mist White, Crisp Cards, Calming Teal & Sky Blue, Deep Slate Text
+   ========================================================================== */
+
+:root {
+  --bv-bg: #f6faf9;
+  --bv-surface: #ffffff;
+  --bv-border: #e2e8f0;
+  --bv-text: #0f172a;
+  --bv-muted: #475569;
+  --bv-teal: #0d9488;
+  --bv-blue: #0284c7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bv-bg);
+  color: var(--bv-text);
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Gentle, calm ambient backdrop */
+.bv-soft-bg {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.08), transparent 38%),
+    #f6faf9;
+}
+
+/* Clean Card Surface */
+.bv-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.06);
+}
+
+.bv-card-highlight {
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+  border: 1px solid #99f6e4;
+  box-shadow: 0 8px 24px -8px rgba(13, 148, 136, 0.14);
+}
+
+/* Clear, approachable buttons */
+.bv-btn-primary {
+  background: #0d9488;
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 14px -4px rgba(13, 148, 136, 0.45);
+}
+
+.bv-btn-primary:hover {
+  background: #0f766e;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -4px rgba(13, 148, 136, 0.4);
+}
+
+.bv-btn-secondary {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+  transition: all 0.18s ease;
+}
+
+.bv-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #0d9488;
+  color: #0f766e;
+}
+
+/* Gentle anatomical accents (kept subtle, not flashy) */
+@keyframes gentleHeart {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.045); }
+  50% { transform: scale(1); }
+}
+
+@keyframes gentleBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+.animate-heartbeat {
+  transform-origin: 210px 158px;
+  animation: gentleHeart 2.2s ease-in-out infinite;
+}
+
+.animate-breathe {
+  transform-origin: 200px 158px;
+  animation: gentleBreathe 4.5s ease-in-out infinite;
+}
+
+/* Clean Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Friendly Range Slider */
+input[type="range"].bv-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  outline: none;
+}
+
+input[type="range"].bv-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0d9488;
+  border: 2.5px solid #ffffff;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+}
+
+/* Toast Animation */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bv-toast {
+  animation: toastIn 0.2s ease-out;
+}
